@@ -1,0 +1,21 @@
+{
+  "name": "global-databases-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Utility scripts for managing global Docker databases (MySQL, Postgres, MongoDB)",
+  "scripts": {
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "restart": "docker compose restart",
+    "ps": "docker compose ps",
+    "logs": "docker compose logs -f",
+
+    "backup": "sh scripts/backup-logical.sh",
+
+    "restore:mysql": "cat backups/logical/mysql.sql | docker exec -i global_mysql mysql -uroot",
+    "restore:postgres": "cat backups/logical/postgres.sql | docker exec -i global_postgres psql -U postgres",
+    "restore:mongo": "cat backups/logical/mongo.archive | docker exec -i global_mongodb mongorestore --drop --archive",
+
+    "restore": "./scripts/restore-databases.sh ./backups/logical/"
+  }
+}
